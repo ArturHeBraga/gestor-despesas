@@ -1,0 +1,65 @@
+<div class="page">
+  <h2>Despesas</h2>
+
+  <!-- Filtros -->
+  <section class="filters">
+    <label>Categoria
+      <select [(ngModel)]="categoria" (ngModelChange)="applyFilters()">
+        <option value="Todas">Todas</option>
+        <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+      </select>
+    </label>
+
+    <label>De
+      <input type="date" [(ngModel)]="start" (change)="applyFilters()" />
+    </label>
+
+    <label>Até
+      <input type="date" [(ngModel)]="end" (change)="applyFilters()" />
+    </label>
+
+    <label>Buscar
+      <input type="text"
+             [(ngModel)]="search"
+             (input)="applyFilters()"
+             placeholder="Descrição ou pagamento" />
+    </label>
+
+    <a class="btn" routerLink="/expenses/new">+ Nova</a>
+  </section>
+
+  <!-- Tabela de despesas -->
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Categoria</th>
+        <th>Descrição</th>
+        <th>Pagamento</th>
+        <th class="right">Valor</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let e of filtered">
+        <td>{{ e.data | date:'dd/MM/yyyy' }}</td>
+        <td>{{ e.categoria }}</td>
+        <td>
+          <a [routerLink]="['/expenses', e.id]">
+            {{ e.descricao || '(sem descrição)' }}
+          </a>
+        </td>
+        <td>{{ e.tipoPagamento }}</td>
+        <td class="right">{{ e.valor | currencyBRL }}</td>
+        <td class="actions">
+          <button (click)="remove(e.id)">Excluir</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="filtered.length === 0">
+        <td colspan="6" class="empty">Nenhuma despesa encontrada</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

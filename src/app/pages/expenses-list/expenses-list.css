@@ -1,0 +1,125 @@
+/* cartão central */
+.page {
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+
+h2 {
+  margin: 0 0 16px;
+  text-align: center;
+  color: #333;
+}
+
+/* filtros alinhados */
+.filters {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 220px 180px 180px 1fr auto; /* categoria | de | até | buscar | +nova */
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.filters label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: #555;
+}
+
+.filters input,
+.filters select {
+  height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+}
+
+.btn {
+  height: 38px;
+  padding: 0 14px;
+  background: #1976d2;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn:hover { background: #1565c0; }
+
+/* tabela */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.table th,
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.table th {
+  background: #fafafa;
+  color: #555;
+  text-align: left;
+  font-weight: 600;
+}
+
+.table .right { text-align: right; }
+.table .actions { width: 1%; white-space: nowrap; }
+
+.table button {
+  background: #eee;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.table button:hover { background: #e6e6e6; }
+
+/* vazio */
+.empty {
+  text-align: center;
+  color: #777;
+  padding: 20px;
+  border: 1px dashed #ddd;
+  border-radius: 8px;
+  background: #fafafa;
+  margin-top: 16px;
+}
+
+/* responsivo */
+@media (max-width: 900px) {
+  .filters { grid-template-columns: 1fr 1fr; }
+}
+.btn {
+  display: inline-flex;        /* botão compacto */
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;       /* remove sublinhado se for <a> */
+  white-space: nowrap;         /* não deixa quebrar o texto */
+}
+
+.btn:hover {
+  background: #1565c0;
+}

@@ -1,0 +1,19 @@
+<div class="page">
+  <h2>Detalhes da despesa</h2>
+
+  <div class="detail" *ngIf="item; else notfound">
+    <p><strong>Data:</strong> {{ item.data | date:'dd/MM/yyyy' }}</p>
+    <p><strong>Categoria:</strong> {{ item.categoria }}</p>
+    <p><strong>Tipo de pagamento:</strong> {{ item.tipoPagamento }}</p>
+    <p><strong>Valor:</strong> {{ item.valor | currencyBRL }}</p>
+    <p><strong>Descrição:</strong> {{ item.descricao || '(sem descrição)' }}</p>
+  </div>
+
+  <ng-template #notfound>
+    <div class="detail">Despesa não encontrada.</div>
+  </ng-template>
+
+  <div class="actions">
+    <a class="link" routerLink="/expenses">Voltar</a>
+  </div>
+</div>

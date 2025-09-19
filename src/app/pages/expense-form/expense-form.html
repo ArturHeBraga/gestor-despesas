@@ -1,0 +1,44 @@
+<h2>Nova despesa</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="row">
+    <label for="valor">Valor</label>
+    <input id="valor" type="number" step="0.01" formControlName="valor" />
+    <small class="err" *ngIf="form.get('valor')?.touched && form.get('valor')?.invalid">
+      Informe um valor maior que zero.
+    </small>
+  </div>
+
+  <div class="row">
+    <label for="categoria">Categoria</label>
+    <select id="categoria" formControlName="categoria">
+      <option [ngValue]="null" disabled>Selecione...</option>
+      <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+    </select>
+    <small class="err" *ngIf="form.get('categoria')?.touched && form.get('categoria')?.invalid">
+      Selecione uma categoria.
+    </small>
+  </div>
+
+  <fieldset class="row radios">
+    <legend>Tipo de pagamento</legend>
+    <label><input type="radio" value="Credito" formControlName="tipoPagamento" />Crédito</label>
+    <label><input type="radio" value="Debito"  formControlName="tipoPagamento" />Débito</label>
+    <label><input type="radio" value="Pix"     formControlName="tipoPagamento" />Pix</label>
+  </fieldset>
+
+  <div class="row">
+    <label for="data">Data</label>
+    <input id="data" type="date" formControlName="data" />
+  </div>
+
+  <div class="row">
+    <label for="descricao">Descrição</label>
+    <textarea id="descricao" rows="3" formControlName="descricao" placeholder="Opcional"></textarea>
+  </div>
+
+  <div class="actions">
+    <button type="submit">Salvar</button>
+    <a class="link" routerLink="/expenses">Cancelar</a>
+  </div>
+</form>
