@@ -1,7 +1,6 @@
 <div class="page">
   <h2>Despesas</h2>
 
-  <!-- Filtros -->
   <section class="filters">
     <label>Categoria
       <select [(ngModel)]="categoria" (ngModelChange)="applyFilters()">
@@ -28,7 +27,6 @@
     <a class="btn" routerLink="/expenses/new">+ Nova</a>
   </section>
 
-  <!-- Tabela de despesas -->
   <table class="table">
     <thead>
       <tr>

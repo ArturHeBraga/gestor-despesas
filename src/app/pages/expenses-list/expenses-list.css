@@ -1,4 +1,4 @@
-/* cartão central */
+
 .page {
   max-width: 1000px;
   margin: 32px auto;
@@ -15,11 +15,10 @@ h2 {
   color: #333;
 }
 
-/* filtros alinhados */
 .filters {
   display: grid;
   gap: 12px;
-  grid-template-columns: 220px 180px 180px 1fr auto; /* categoria | de | até | buscar | +nova */
+  grid-template-columns: 220px 180px 180px 1fr auto;
   align-items: end;
   margin-bottom: 16px;
 }
@@ -52,7 +51,6 @@ h2 {
 }
 .btn:hover { background: #1565c0; }
 
-/* tabela */
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -88,7 +86,6 @@ h2 {
 }
 .table button:hover { background: #e6e6e6; }
 
-/* vazio */
 .empty {
   text-align: center;
   color: #777;
@@ -99,12 +96,11 @@ h2 {
   margin-top: 16px;
 }
 
-/* responsivo */
 @media (max-width: 900px) {
   .filters { grid-template-columns: 1fr 1fr; }
 }
 .btn {
-  display: inline-flex;        /* botão compacto */
+  display: inline-flex;     
   align-items: center;
   justify-content: center;
   height: 38px;
@@ -116,8 +112,8 @@ h2 {
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
-  text-decoration: none;       /* remove sublinhado se for <a> */
-  white-space: nowrap;         /* não deixa quebrar o texto */
+  text-decoration: none;   
+  white-space: nowrap;        
 }
 
 .btn:hover {

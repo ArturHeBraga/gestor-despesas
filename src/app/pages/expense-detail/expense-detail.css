@@ -1,7 +1,7 @@
-/* container principal centralizado */
+
 .page {
   max-width: 700px;
-  margin: 32px auto;             /* centraliza horizontal */
+  margin: 32px auto;            
   padding: 20px;
   background: #fff;
   border: 1px solid #eaeaea;
@@ -9,14 +9,12 @@
   box-shadow: 0 2px 6px rgba(0,0,0,.08);
 }
 
-/* título */
 h2 {
   margin: 0 0 16px;
   text-align: center;
   color: #333;
 }
 
-/* bloco de detalhes */
 .detail {
   display: grid;
   gap: 12px;
@@ -31,7 +29,6 @@ h2 {
   color: #444;
 }
 
-/* link voltar centralizado */
 .actions {
   text-align: center;
   margin-top: 20px;
